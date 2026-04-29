@@ -13,9 +13,13 @@ target/
 build/
 dist/
 node_modules/
+.angular/
+.mvn/wrapper/apache-maven-*/
+.mvn/wrapper/*.tar.gz
 
 .env
 *.log
+logs/
 
 .DS_Store
 Thumbs.db
@@ -28,3 +32,7 @@ temp/
 
 infra/docker/volumes/
 infra/docker/data/
+
+# Maven wrapper downloaded distribution
+backend/.mvn/wrapper/apache-maven-*/
+backend/.mvn/wrapper/apache-maven-*.tar.gz
