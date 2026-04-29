@@ -1,0 +1,33 @@
+<main class="page-shell">
+  <section class="status-panel" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Sprint 1</p>
+      <h1 id="page-title">EvidNex</h1>
+      <p class="subtitle">Fundação técnica do SaaS.</p>
+    </div>
+
+    <div class="api-box" aria-live="polite">
+      <p *ngIf="isLoading" class="status-text loading">Verificando conexão com a API...</p>
+
+      <div *ngIf="!isLoading && apiStatus" class="status-result success">
+        <p class="status-text">API conectada com sucesso.</p>
+        <dl>
+          <div>
+            <dt>Status</dt>
+            <dd>{{ apiStatus.status }}</dd>
+          </div>
+          <div>
+            <dt>Serviço</dt>
+            <dd>{{ apiStatus.service }}</dd>
+          </div>
+          <div>
+            <dt>Ambiente</dt>
+            <dd>{{ apiStatus.environment }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p *ngIf="!isLoading && hasError" class="status-text error">Não foi possível conectar à API.</p>
+    </div>
+  </section>
+</main>

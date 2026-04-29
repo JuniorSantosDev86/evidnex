@@ -1,0 +1,2 @@
+-- Sprint 1: baseline tecnico do Flyway.
+-- Nenhuma tabela de dominio do produto deve ser criada nesta migration.
