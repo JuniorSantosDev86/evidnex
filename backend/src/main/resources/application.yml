@@ -31,3 +31,7 @@ app:
   environment: ${APP_ENV:local}
   cors:
     allowed-origin: ${FRONTEND_ORIGIN:http://localhost:4200}
+  jwt:
+    secret: ${JWT_SECRET:change_me_to_a_strong_secret_in_real_env}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+    issuer: ${JWT_ISSUER:evidnex}
