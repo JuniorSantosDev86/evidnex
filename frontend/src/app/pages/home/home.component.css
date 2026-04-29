@@ -36,6 +36,30 @@ h1 {
   font-size: 1.125rem;
 }
 
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.home-actions a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  border: 1px solid #0f6b48;
+  border-radius: 6px;
+  color: #0f6b48;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-actions a:first-child {
+  color: #ffffff;
+  background: #0f6b48;
+}
+
 .api-box {
   min-height: 132px;
   display: grid;

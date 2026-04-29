@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgIf } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { HealthApiService, HealthResponse } from '../../core/api/health-api.service';
@@ -7,7 +8,7 @@ import { HealthApiService, HealthResponse } from '../../core/api/health-api.serv
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NgIf],
+  imports: [NgIf, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

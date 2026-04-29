@@ -1,0 +1,32 @@
+<main class="private-shell">
+  <section class="private-panel" aria-labelledby="private-title">
+    <div>
+      <p class="eyebrow">Sessão ativa</p>
+      <h1 id="private-title">EvidNex</h1>
+      <p class="subtitle">Base privada técnica da Sprint 2.</p>
+    </div>
+
+    <p *ngIf="isLoading" class="status">Carregando dados da sessão...</p>
+
+    <div *ngIf="!isLoading && session" class="session-box">
+      <dl>
+        <div>
+          <dt>Usuário</dt>
+          <dd>{{ session.user.name }}</dd>
+        </div>
+        <div>
+          <dt>E-mail</dt>
+          <dd>{{ session.user.email }}</dd>
+        </div>
+        <div>
+          <dt>Workspace</dt>
+          <dd>{{ session.workspace.name }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <p *ngIf="!isLoading && errorMessage" class="form-error">{{ errorMessage }}</p>
+
+    <button type="button" (click)="logout()">Sair</button>
+  </section>
+</main>
