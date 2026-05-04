@@ -3,7 +3,7 @@
     <div>
       <p class="eyebrow">Sessão ativa</p>
       <h1 id="private-title">EvidNex</h1>
-      <p class="subtitle">Base privada técnica da Sprint 2.</p>
+      <p class="subtitle">Área privada para organizar clientes e casos.</p>
     </div>
 
     <p *ngIf="isLoading" class="status">Carregando dados da sessão...</p>
@@ -27,6 +27,10 @@
 
     <p *ngIf="!isLoading && errorMessage" class="form-error">{{ errorMessage }}</p>
 
-    <button type="button" (click)="logout()">Sair</button>
+    <nav class="private-actions" aria-label="Ações privadas">
+      <a routerLink="/app/clients">Clientes</a>
+      <a routerLink="/app/cases">Casos</a>
+      <button type="button" (click)="logout()">Sair</button>
+    </nav>
   </section>
 </main>

@@ -1,0 +1,41 @@
+<main class="page-shell">
+  <section class="detail-panel">
+    <nav class="private-nav" aria-label="Navegação privada">
+      <a routerLink="/app">Início</a>
+      <a routerLink="/app/clients">Clientes</a>
+      <a routerLink="/app/cases">Casos</a>
+    </nav>
+
+    <p *ngIf="isLoading" class="status">Carregando cliente...</p>
+    <p *ngIf="!isLoading && errorMessage" class="form-error">{{ errorMessage }}</p>
+
+    <ng-container *ngIf="!isLoading && client">
+      <header class="detail-header">
+        <div>
+          <p class="eyebrow">Cliente</p>
+          <h1>{{ client.name }}</h1>
+        </div>
+        <a [routerLink]="['/app/clients', client.id, 'edit']" class="primary-action">Editar cliente</a>
+      </header>
+
+      <dl>
+        <div>
+          <dt>E-mail</dt>
+          <dd>{{ client.email || 'Não informado' }}</dd>
+        </div>
+        <div>
+          <dt>Telefone</dt>
+          <dd>{{ client.phone || 'Não informado' }}</dd>
+        </div>
+        <div>
+          <dt>Documento</dt>
+          <dd>{{ client.document || 'Não informado' }}</dd>
+        </div>
+        <div>
+          <dt>Observações</dt>
+          <dd>{{ client.notes || 'Sem observações' }}</dd>
+        </div>
+      </dl>
+    </ng-container>
+  </section>
+</main>

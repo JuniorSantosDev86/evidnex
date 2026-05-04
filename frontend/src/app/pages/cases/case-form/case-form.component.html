@@ -1,0 +1,53 @@
+<main class="page-shell">
+  <section class="form-panel">
+    <nav class="private-nav" aria-label="Navegação privada">
+      <a routerLink="/app">Início</a>
+      <a routerLink="/app/clients">Clientes</a>
+      <a routerLink="/app/cases">Casos</a>
+    </nav>
+
+    <div>
+      <p class="eyebrow">Caso</p>
+      <h1>{{ isEdit ? 'Editar caso' : 'Novo caso' }}</h1>
+    </div>
+
+    <p *ngIf="isLoading" class="status">Carregando...</p>
+    <p *ngIf="errorMessage" class="form-error">{{ errorMessage }}</p>
+
+    <section *ngIf="!isLoading && clients.length === 0" class="empty-state">
+      <p>Nenhum cliente cadastrado ainda. Crie o primeiro cliente para começar a organizar seus casos.</p>
+      <a routerLink="/app/clients/new">Novo cliente</a>
+    </section>
+
+    <form *ngIf="clients.length > 0" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Cliente
+        <select formControlName="clientId">
+          <option *ngFor="let client of clients" [value]="client.id">{{ client.name }}</option>
+        </select>
+      </label>
+
+      <label>
+        Título
+        <input type="text" formControlName="title">
+      </label>
+
+      <label>
+        Descrição
+        <textarea formControlName="description" rows="5"></textarea>
+      </label>
+
+      <label *ngIf="isEdit">
+        Status
+        <select formControlName="status">
+          <option *ngFor="let status of statuses" [value]="status">{{ statusLabels[status] }}</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="submit" [disabled]="isLoading">{{ isEdit ? 'Salvar caso' : 'Criar caso' }}</button>
+        <a routerLink="/app/cases">Cancelar</a>
+      </div>
+    </form>
+  </section>
+</main>

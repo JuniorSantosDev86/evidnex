@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgIf } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthService } from '../../core/auth/auth.service';
@@ -9,7 +9,7 @@ import { MeResponse } from '../../core/auth/auth.models';
 @Component({
   selector: 'app-private-home',
   standalone: true,
-  imports: [NgIf],
+  imports: [NgIf, RouterLink],
   templateUrl: './private-home.component.html',
   styleUrl: './private-home.component.css'
 })

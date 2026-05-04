@@ -1,0 +1,41 @@
+<main class="page-shell">
+  <section class="detail-panel">
+    <nav class="private-nav" aria-label="Navegação privada">
+      <a routerLink="/app">Início</a>
+      <a routerLink="/app/clients">Clientes</a>
+      <a routerLink="/app/cases">Casos</a>
+    </nav>
+
+    <p *ngIf="isLoading" class="status">Carregando caso...</p>
+    <p *ngIf="!isLoading && errorMessage" class="form-error">{{ errorMessage }}</p>
+
+    <ng-container *ngIf="!isLoading && caseFile">
+      <header class="detail-header">
+        <div>
+          <p class="eyebrow">Caso</p>
+          <h1>{{ caseFile.title }}</h1>
+          <p class="subtitle">{{ caseFile.client.name }} · {{ statusLabels[caseFile.status] }}</p>
+        </div>
+        <div class="actions">
+          <a [routerLink]="['/app/cases', caseFile.id, 'edit']" class="primary-action">Editar caso</a>
+          <button *ngIf="caseFile.status !== 'ARCHIVED'" type="button" (click)="archive()" [disabled]="isSaving">
+            Arquivar
+          </button>
+          <button *ngIf="caseFile.status === 'ARCHIVED'" type="button" (click)="reopen()" [disabled]="isSaving">
+            Reabrir
+          </button>
+        </div>
+      </header>
+
+      <section class="summary">
+        <h2>Resumo</h2>
+        <p>{{ caseFile.description || 'Sem descrição informada.' }}</p>
+      </section>
+
+      <section class="timeline-empty">
+        <h2>Timeline</h2>
+        <p>Eventos serão registrados na próxima etapa.</p>
+      </section>
+    </ng-container>
+  </section>
+</main>

@@ -83,6 +83,24 @@ button {
   cursor: pointer;
 }
 
+.private-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.private-actions a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 6px;
+  color: #0f6b48;
+  border: 1px solid #0f6b48;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .form-error {
   color: #b42318;
 }

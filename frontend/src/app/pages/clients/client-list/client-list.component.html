@@ -1,0 +1,33 @@
+<main class="page-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Clientes</p>
+      <h1>Clientes</h1>
+    </div>
+    <a routerLink="/app/clients/new" class="primary-action">Novo cliente</a>
+  </header>
+
+  <nav class="private-nav" aria-label="Navegação privada">
+    <a routerLink="/app">Início</a>
+    <a routerLink="/app/clients">Clientes</a>
+    <a routerLink="/app/cases">Casos</a>
+  </nav>
+
+  <p *ngIf="isLoading" class="status">Carregando clientes...</p>
+  <p *ngIf="!isLoading && errorMessage" class="form-error">{{ errorMessage }}</p>
+
+  <section *ngIf="!isLoading && !errorMessage && clients.length === 0" class="empty-state">
+    <p>Nenhum cliente cadastrado ainda. Crie o primeiro cliente para começar a organizar seus casos.</p>
+    <a routerLink="/app/clients/new" class="primary-action">Novo cliente</a>
+  </section>
+
+  <section *ngIf="clients.length > 0" class="data-list" aria-label="Lista de clientes">
+    <article *ngFor="let client of clients" class="data-row">
+      <div>
+        <h2>{{ client.name }}</h2>
+        <p>{{ client.email || 'E-mail não informado' }}</p>
+      </div>
+      <a [routerLink]="['/app/clients', client.id]">Ver detalhe</a>
+    </article>
+  </section>
+</main>

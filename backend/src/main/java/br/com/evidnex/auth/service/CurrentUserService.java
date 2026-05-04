@@ -40,7 +40,7 @@ public class CurrentUserService {
         return authResponseMapper.toMeResponse(user, workspace);
     }
 
-    private AuthenticatedUser getAuthenticatedUser() {
+    public AuthenticatedUser getAuthenticatedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !(authentication.getPrincipal() instanceof AuthenticatedUser authenticatedUser)) {
             throw new AuthenticatedUserNotFoundException();
